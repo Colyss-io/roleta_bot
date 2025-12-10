@@ -1,0 +1,422 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #111;
+    color: #e0e0e0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1200px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.card h2 {
+    color: #ffa500;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ffa500;
+}
+
+.input-group input[readonly] {
+    background: #1a1a1a;
+    cursor: not-allowed;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #ffa500;
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #ff8c00;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #555;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #666;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-success {
+    background: #28a745;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+.counters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.counter-box {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid #444;
+}
+
+.counter-box label {
+    display: block;
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.counter-box .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffa500;
+}
+
+/* Painel de apostas */
+.bet-panel {
+    margin-top: 15px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px;
+    background: #181818;
+}
+
+.bet-panel h3 {
+    color: #ffa500;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 4px;
+}
+
+.bet-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.bet-row label {
+    min-width: 180px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.bet-row input[type="number"] {
+    width: 140px;
+    padding: 4px 6px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.info-item {
+    background: #2a2a2a;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #444;
+}
+
+.info-item label {
+    display: block;
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-bottom: 3px;
+}
+
+.info-item .value {
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.indicacao-destaque {
+    background: linear-gradient(135deg, #ffa500, #ff8c00);
+    color: #000;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.indicacao-destaque label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.indicacao-destaque .numero {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.indicacao-destaque .alcance {
+    font-size: 0.95rem;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+.vizinhos-container {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.vizinhos-container h3 {
+    color: #ffa500;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.vizinhos-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    background: #444;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pill.central {
+    background: #ffa500;
+    color: #000;
+    transform: scale(1.1);
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1b1b1b;
+}
+
+table thead {
+    background: #2a2a2a;
+}
+
+table th {
+    padding: 12px 8px;
+    text-align: left;
+    color: #ffa500;
+    font-weight: 600;
+    border: 1px solid #444;
+    font-size: 0.9rem;
+}
+
+table td {
+    padding: 10px 8px;
+    border: 1px solid #444;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+table tbody tr:hover {
+    background: #252525;
+}
+
+table tbody tr.recent {
+    background: #2a3a2a;
+}
+
+.log-container {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Estilos para exibir a imagem da roleta */
+.roleta-container {
+    margin-top: 15px;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.roleta-container h3 {
+    color: #ffa500;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+#roletaDisplay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    border-radius: 6px;
+}
+
+#roletaImg {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+.roleta-caption {
+    color: #bbb;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.log-container h2 {
+    color: #ffa500;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.log-box {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    white-space: pre-line;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.resultado-win {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.resultado-loss {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.resultado-erro {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.resultado-g0 {
+    color: #888;
+}

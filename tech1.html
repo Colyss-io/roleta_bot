@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema de Indicação - Roleta Europeia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Sistema de Indicação - Roleta Europeia</h1>
+
+    <div class="grid">
+      <!-- BLOCO 1: Entrada + contadores + apostas -->
+      <div class="card">
+        <h2>Entrada de Dados</h2>
+        <div class="input-group">
+          <label>Números (0-36, separados por espaço ou vírgula)</label>
+          <input type="text" id="inputNumeros" placeholder="Ex: 5 12 33 8 ou 5,12,33,8">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnRegistrar">Registrar</button>
+          <button class="btn btn-secondary" id="btnApagarUltimo">Apagar Último</button>
+          <button class="btn btn-danger" id="btnLimparHistorico">Limpar Histórico</button>
+        </div>
+
+        <div class="input-group">
+          <label>Indicação Atual</label>
+          <input type="text" id="indicacaoAtualDisplay" readonly placeholder="Aguardando 50 números...">
+        </div>
+
+        <div class="counters">
+          <div class="counter-box">
+            <label>WIN</label>
+            <div class="value" id="counterWin">0</div>
+          </div>
+          <div class="counter-box">
+            <label>WIN G1</label>
+            <div class="value" id="counterWinG1">0</div>
+          </div>
+          <div class="counter-box">
+            <label>LOSS</label>
+            <div class="value" id="counterLoss">0</div>
+          </div>
+        </div>
+
+        <!-- Painel de apostas -->
+        <div class="bet-panel">
+          <h3>Painel de Apostas</h3>
+
+          <div class="bet-row">
+            <label for="initialBalance">Saldo inicial da conta:</label>
+            <input type="number" id="initialBalance" min="0" step="0.01" value="0.00">
+          </div>
+
+          <div class="bet-row">
+            <label for="currentAccountBalance">Saldo atual da conta:</label>
+            <input type="number" id="currentAccountBalance" readonly value="0.00">
+          </div>
+
+          <div class="bet-row">
+            <label for="betChipValue">Valor da ficha:</label>
+            <input type="number" id="betChipValue" min="0.01" step="0.01" value="1.00">
+          </div>
+
+          <div class="bet-row">
+            <label for="currentBetValue">Aposta corrente (entrada):</label>
+            <input type="number" id="currentBetValue" readonly value="17.00">
+          </div>
+
+          <div class="bet-row">
+            <label for="totalOperationsValue">Total apostado (soma das entradas):</label>
+            <input type="number" id="totalOperationsValue" readonly value="0.00">
+          </div>
+
+          <div class="bet-row">
+            <label for="currentCycleResult">Resultado do ciclo atual:</label>
+            <input type="number" id="currentCycleResult" readonly value="0.00">
+          </div>
+
+          <div class="bet-row">
+            <label for="globalProfit">Resultado total (todas operações):</label>
+            <input type="number" id="globalProfit" readonly value="0.00">
+          </div>
+
+          <div class="bet-row">
+            <label>
+              <input type="checkbox" id="doubleOnWinG1">
+              Dobrar aposta no G1
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 20px;">
+          <button class="btn btn-success" id="btnExportCSV">Exportar CSV</button>
+          <button class="btn btn-success" id="btnExportTXT">Exportar TXT</button>
+        </div>
+      </div>
+
+      <!-- BLOCO 2: Resumo + indicação + vizinhos -->
+      <div class="card">
+        <h2>Resumo Atual</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Giros Analisados</label>
+            <div class="value" id="totalGiros">0</div>
+          </div>
+          <div class="info-item">
+            <label>Último Resultado</label>
+            <div class="value" id="ultimoResultado">-</div>
+          </div>
+          <div class="info-item">
+            <label>Estado Atual</label>
+            <div class="value" id="estadoAtualDisplay">G0</div>
+          </div>
+          <div class="info-item">
+            <label>Tentativa no Ciclo</label>
+            <div class="value" id="tentativaDisplay">-</div>
+          </div>
+        </div>
+
+        <div class="indicacao-destaque" id="indicacaoDestaque">
+          <label>INDICAÇÃO SUGERIDA</label>
+          <div class="numero" id="numeroIndicacao">-</div>
+          <div class="alcance" id="alcanceIndicacao">Aguardando dados...</div>
+        </div>
+
+        <div class="vizinhos-container">
+          <h3>Grupo de Vizinhos na Roda</h3>
+          <div class="vizinhos-pills" id="vizinhosPills">
+            <span class="pill">Aguardando indicação...</span>
+          </div>
+        </div>
+        <!-- Exibição da roleta (imagem) -->
+        <div class="roleta-container">
+          <h3>Roleta (visual)</h3>
+          <div id="roletaDisplay">
+            <img src="images/roleta.jpg" alt="Roleta Europeia" id="roletaImg">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 3: Histórico + Frequência -->
+    <div class="grid">
+      <div class="card full-width">
+        <h2>Histórico de Giros (Últimos 100)</h2>
+        <div class="table-container">
+          <table id="tabelaHistorico">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Número</th>
+                <th>Giro</th>
+                <th>Estado</th>
+                <th>Resultado</th>
+                <th>Indicação Usada</th>
+                <th>Tentativa</th>
+                <th>Aposta</th>
+                <th>Resultado Ciclo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="9" style="text-align:center; color:#888;">Nenhum registro ainda</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card full-width">
+        <h2>Frequência dos Últimos 50 Números</h2>
+        <div class="table-container">
+          <table id="tabelaFrequencia">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Número</th>
+                <th>Quantidade</th>
+                <th>Prob. Empírica (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="4" style="text-align:center; color:#888;">Aguardando dados...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOG -->
+    <div class="log-container">
+      <h2>Log de Eventos</h2>
+      <div class="log-box" id="logBox">
+        [Iniciado]
+        Sistema pronto para registrar números.
+      </div>
+    </div>
+  </div>
+    <script src="script.js"></script>
+</body>
+</html>
